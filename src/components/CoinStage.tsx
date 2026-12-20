@@ -403,10 +403,15 @@ export function CoinStage({
 
       <Divider />
 
-      {/* 底部操作栏 */}
-      <Box px="md" py="sm" bg="white">
+      {/* 底部操作栏：各阶段固定高度，避免切换时引发上方三维画布跳动 */}
+      <Box
+        px="md"
+        py="sm"
+        bg="white"
+        style={{ minHeight: 66, display: 'flex', alignItems: 'center' }}
+      >
         {phase === 'idle' ? (
-          <form onSubmit={handleFormSubmit} className="stage-action-row">
+          <form onSubmit={handleFormSubmit} className="stage-action-row" style={{ width: '100%' }}>
             <TextInput
               style={{ flex: 1, minWidth: 0 }}
               size="md"
@@ -420,10 +425,10 @@ export function CoinStage({
             </Button>
           </form>
         ) : phase === 'tossing' ? (
-          <div className="stage-action-row">
-            <Text size="sm" c={needsRetoss ? 'red.8' : 'dimmed'} style={{ minWidth: 0 }}>
+          <div className="stage-action-row" style={{ width: '100%' }}>
+            <Text size="sm" c={needsRetoss ? 'red.8' : 'dimmed'} truncate="end" style={{ minWidth: 0, flex: 1 }}>
               {isThrowing
-                ? '铜钱落盘中…'
+                ? '静候铜钱落定…'
                 : needsRetoss
                   ? '有铜钱立起，请重新抛掷本爻'
                   : '盘面按住甩出，或点按下方按钮抛掷'}
@@ -458,21 +463,21 @@ export function CoinStage({
                   }}
                 />
               )}
-              <span>{isThrowing ? '判定中' : needsRetoss ? '重抛铜钱' : '抛掷铜钱'}</span>
+              <span>{isThrowing ? '落盘中…' : needsRetoss ? '重抛铜钱' : '抛掷铜钱'}</span>
             </Button>
           </div>
         ) : (
-          <div className="stage-action-row">
-            <Text size="sm" c="dimmed" style={{ minWidth: 0 }}>
+          <div className="stage-action-row" style={{ width: '100%' }}>
+            <Text size="sm" c="dimmed" truncate="end" style={{ minWidth: 0, flex: 1 }}>
               {viewingHistory
-                ? '正在查阅历史记录，右侧可查看完整卦辞与白话译文。'
-                : '六爻已落盘，请在卦象区查阅卦辞与爻辞。'}
+                ? '正在查阅历史记录，右侧可看卦辞与解卦。'
+                : '六爻已落盘，请在右侧查阅卦辞与解卦。'}
             </Text>
             <Button
               variant="default"
-              size="sm"
+              size="md"
               className="stage-action-btn"
-              leftSection={<RotateCcw size={14} />}
+              leftSection={<RotateCcw size={15} />}
               onClick={onReset}
             >
               重起一卦

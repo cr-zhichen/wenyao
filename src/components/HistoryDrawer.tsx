@@ -101,7 +101,7 @@ export function HistoryDrawer({
         </Box>
       ) : (
         <>
-          <ScrollArea type="hover" style={{ flex: 1, minHeight: 0 }} offsetScrollbars>
+          <ScrollArea type="never" style={{ flex: 1, minHeight: 0 }}>
             <Stack gap="xs" pb="sm">
               {items.map(({ entry, primary, changed, changingCount, timeLabel }) => {
                 const isActive = entry.id === activeId;

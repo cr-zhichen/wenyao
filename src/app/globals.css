@@ -4,6 +4,10 @@
   --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background-color: #faf9f6;
   color: #1f1e1c;
@@ -13,6 +17,61 @@ body {
 .classical-text {
   font-family: var(--font-serif);
   letter-spacing: 0.03em;
+}
+
+.interp-sheet {
+  color: #2c2a27;
+}
+
+.interp-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border: 1px solid #9e2b23;
+  border-radius: 3px;
+  color: #9e2b23;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.interp-section-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #1f1e1c;
+}
+
+.interp-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #9e2b23;
+  animation: interp-breathe 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes interp-breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interp-pulse-dot {
+    animation: none;
+    opacity: 0.85;
+  }
 }
 
 .workspace-grid {
