@@ -1,0 +1,37 @@
+name: Deploy Worker
+
+# main 分支更新后自动部署到维护者的 Cloudflare 账号；也可以在 Actions 页面手动运行。
+# 需要仓库变量 CLOUDFLARE_ACCOUNT_ID 和仓库密钥 CLOUDFLARE_API_TOKEN（可选变量 CLOUDFLARE_CUSTOM_DOMAIN）。
+# Fork 的仓库没有 CLOUDFLARE_ACCOUNT_ID，不会自动触发。
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v5
+      - name: 检查与构建
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm build
+      - name: 部署
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_CUSTOM_DOMAIN: ${{ vars.CLOUDFLARE_CUSTOM_DOMAIN }}
+        run: |
+          args=()
+          if [[ -n "$CLOUDFLARE_CUSTOM_DOMAIN" ]]; then
+            args+=(--domains "$CLOUDFLARE_CUSTOM_DOMAIN")
+          fi
+          wrangler deploy "${args[@]}"

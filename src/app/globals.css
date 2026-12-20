@@ -7,11 +7,38 @@
 body {
   background-color: #faf9f6;
   color: #1f1e1c;
+  overflow-x: hidden;
 }
 
 .classical-text {
   font-family: var(--font-serif);
   letter-spacing: 0.03em;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.workspace-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.stage-canvas-box {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 46dvh, 420px);
+  background-color: #f5f4f0;
+  touch-action: none;
+  user-select: none;
+}
+
+.stage-canvas-host {
+  position: absolute;
+  inset: 0;
 }
 
 .stage-canvas-host canvas {
@@ -20,9 +47,47 @@ body {
   height: 100% !important;
 }
 
+.stage-action-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.stage-action-row .stage-action-btn {
+  width: 100%;
+}
+
+@media (min-width: 36em) {
+  .stage-action-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .stage-action-row .stage-action-btn {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
 @media (min-width: 62em) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
   .workspace-panel {
     height: calc(100dvh - 108px);
     min-height: 540px;
+  }
+
+  .stage-canvas-box {
+    flex: 1;
+    height: auto;
+    min-height: 420px;
+    max-height: none;
   }
 }

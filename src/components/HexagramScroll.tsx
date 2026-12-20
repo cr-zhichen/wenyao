@@ -201,7 +201,7 @@ export function HexagramScroll({
       <Paper
         withBorder
         radius="md"
-        p="lg"
+        p="md"
         bg="white"
         className="workspace-panel"
         style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
@@ -222,9 +222,13 @@ export function HexagramScroll({
             </Text>
           )}
           {timeInfo && (
-            <Group gap={6} align="center" wrap="nowrap">
-              <Clock size={13} color="var(--mantine-color-dimmed)" style={{ flexShrink: 0 }} />
-              <Text size="xs" c="dimmed">
+            <Group gap={6} align="flex-start" wrap="nowrap">
+              <Clock
+                size={13}
+                color="var(--mantine-color-dimmed)"
+                style={{ flexShrink: 0, marginTop: 2 }}
+              />
+              <Text size="xs" c="dimmed" style={{ flex: 1, minWidth: 0 }}>
                 首抛时间：{timeInfo.displayText}
               </Text>
             </Group>
@@ -357,7 +361,7 @@ export function HexagramScroll({
     <Paper
       withBorder
       radius="md"
-      p="lg"
+      p="md"
       bg="white"
       className="workspace-panel"
       style={{ display: 'flex', flexDirection: 'column' }}
@@ -372,9 +376,13 @@ export function HexagramScroll({
       </Group>
 
       {timeInfo && (
-        <Group gap={6} align="center" mb="xs" wrap="nowrap">
-          <Clock size={13} color="var(--mantine-color-dimmed)" style={{ flexShrink: 0 }} />
-          <Text size="xs" c="dimmed">
+        <Group gap={6} align="flex-start" mb="xs" wrap="nowrap">
+          <Clock
+            size={13}
+            color="var(--mantine-color-dimmed)"
+            style={{ flexShrink: 0, marginTop: 2 }}
+          />
+          <Text size="xs" c="dimmed" style={{ flex: 1, minWidth: 0 }}>
             首抛时间：{timeInfo.displayText}
           </Text>
         </Group>
@@ -391,27 +399,40 @@ export function HexagramScroll({
               key={idx}
               withBorder
               radius="sm"
-              px="sm"
+              px="xs"
               py={10}
               bg={isNext ? 'gray.0' : 'white'}
               style={{
                 borderColor: isNext ? 'var(--mantine-color-dark-4)' : undefined,
               }}
             >
-              <Group justify="space-between" align="center" wrap="nowrap" gap="sm">
-                <Text w={36} size="sm" c={yao || isNext ? 'dark' : 'dimmed'} fw={isNext ? 600 : 400}>
+              <Group justify="space-between" align="center" wrap="nowrap" gap="xs">
+                <Text
+                  w={34}
+                  size="sm"
+                  c={yao || isNext ? 'dark' : 'dimmed'}
+                  fw={isNext ? 600 : 400}
+                  style={{ flexShrink: 0 }}
+                >
                   {POSITION_NAMES[idx]}
                 </Text>
 
-                <Box style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
+                <Box style={{ flex: 1, minWidth: 0, display: 'flex', justifyContent: 'center' }}>
                   {yao ? (
                     <SingleYaoBar yao={yao} />
                   ) : (
-                    <Divider variant="dashed" w={96} color="gray.4" />
+                    <Divider variant="dashed" w={76} color="gray.4" />
                   )}
                 </Box>
 
-                <Group gap={4} align="center" justify="flex-end" wrap="nowrap" miw={118}>
+                <Group
+                  gap={3}
+                  align="center"
+                  justify="flex-end"
+                  wrap="nowrap"
+                  miw={104}
+                  style={{ flexShrink: 0 }}
+                >
                   {yao ? (
                     <>
                       {yao.coins.map((face, cIdx) => (
@@ -427,7 +448,7 @@ export function HexagramScroll({
                       ))}
                       <Text
                         size="sm"
-                        w={36}
+                        w={34}
                         ta="right"
                         fw={yao.isChanging ? 600 : 500}
                         c={yao.isChanging ? 'red.8' : 'dark'}
@@ -450,7 +471,7 @@ export function HexagramScroll({
 
       <Divider my="md" />
 
-      <Group justify="space-between" align="center" gap="xs">
+      <Group justify="space-between" align="center" gap="xs" wrap="wrap">
         <Text size="xs" c="dimmed">
           金色字面（乾隆通寶）· 青灰背面（古纹）
         </Text>

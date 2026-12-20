@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { ActionIcon, AppShell, Container, Grid, Group, Title, Tooltip } from '@mantine/core';
+import { ActionIcon, AppShell, Container, Group, Title, Tooltip } from '@mantine/core';
 import { Volume2, VolumeX } from 'lucide-react';
 import {
   buildDivinationResult,
@@ -89,41 +89,37 @@ export function LiuyaoApp() {
       </AppShell.Header>
 
       <AppShell.Main>
-        <Container size="xl" py="lg">
-          <Grid gutter="lg" align="stretch">
-            <Grid.Col span={{ base: 12, md: 7 }}>
-              <CoinStage
-                phase={phase}
-                question={question}
-                onQuestionChange={setQuestion}
-                onStart={handleStart}
-                onReset={handleReset}
-                tossIndex={tosses.length}
-                isThrowing={isThrowing}
-                needsRetoss={needsRetoss}
-                lastToss={lastToss}
-                muted={muted}
-                resetToken={resetToken}
-                onThrowStart={() => {
-                  setNeedsRetoss(false);
-                  setIsThrowing(true);
-                  setFirstTossAt((prev) => prev ?? new Date());
-                }}
-                onTossOutcome={handleTossOutcome}
-              />
-            </Grid.Col>
+        <Container size="xl" py="md">
+          <div className="workspace-grid">
+            <CoinStage
+              phase={phase}
+              question={question}
+              onQuestionChange={setQuestion}
+              onStart={handleStart}
+              onReset={handleReset}
+              tossIndex={tosses.length}
+              isThrowing={isThrowing}
+              needsRetoss={needsRetoss}
+              lastToss={lastToss}
+              muted={muted}
+              resetToken={resetToken}
+              onThrowStart={() => {
+                setNeedsRetoss(false);
+                setIsThrowing(true);
+                setFirstTossAt((prev) => prev ?? new Date());
+              }}
+              onTossOutcome={handleTossOutcome}
+            />
 
-            <Grid.Col span={{ base: 12, md: 5 }}>
-              <HexagramScroll
-                key={resetToken}
-                phase={phase}
-                question={question}
-                firstTossAt={firstTossAt}
-                tosses={tosses}
-                result={result}
-              />
-            </Grid.Col>
-          </Grid>
+            <HexagramScroll
+              key={resetToken}
+              phase={phase}
+              question={question}
+              firstTossAt={firstTossAt}
+              tosses={tosses}
+              result={result}
+            />
+          </div>
         </Container>
       </AppShell.Main>
     </AppShell>

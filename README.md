@@ -2,6 +2,16 @@
 
 问爻是一个在浏览器中运行的六爻起卦网页工具，通过三维物理模拟抛掷三枚铜钱，连续摇卦六次后自动排出本卦与变卦，展示完整《周易》卦辞、爻辞以及首抛时间。成卦后支持一键复制结构化的 AI 解卦提示词，直接粘贴到常用 AI 对话工具中继续解读。全部运算均在本地浏览器完成，不依赖后端服务，也不会上传所问内容。
 
+在线访问：<https://wenyao.ccrui.dev>
+
+## 界面预览
+
+<p align="center">
+  <a href="docs/screenshots/divination.png"><img alt="问爻起卦界面" src="docs/screenshots/divination.png" width="49%"></a>
+  <a href="docs/screenshots/result.png"><img alt="问爻成卦结果与卦辞爻辞" src="docs/screenshots/result.png" width="49%"></a>
+</p>
+<p align="center"><sub>起卦排盘 · 成卦结果（点击查看大图）</sub></p>
+
 ## 使用方式
 
 1. 在输入框填写心中所问之事（可留空），点击「开始起卦」。

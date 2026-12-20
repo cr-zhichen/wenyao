@@ -281,7 +281,6 @@ export function CoinStage({
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        minHeight: 540,
       }}
     >
       {/* 顶栏：所问之事与当前进度 */}
@@ -312,25 +311,16 @@ export function CoinStage({
 
       {/* 三维物理铜盘画布 */}
       <Box
-        pos="relative"
+        className="stage-canvas-box"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
         style={{
-          flex: 1,
-          minHeight: 440,
-          backgroundColor: '#f5f4f0',
-          touchAction: 'none',
-          userSelect: 'none',
           cursor: isDragging ? 'grabbing' : canThrow ? 'grab' : 'default',
         }}
       >
-        <div
-          ref={hostRef}
-          className="stage-canvas-host"
-          style={{ position: 'absolute', inset: 0 }}
-        />
+        <div ref={hostRef} className="stage-canvas-host" />
 
         {phase !== 'idle' && !isThrowing && needsRetoss && (
           <Paper
@@ -410,35 +400,34 @@ export function CoinStage({
       <Divider />
 
       {/* 底部操作栏 */}
-      <Box px="md" py="md" bg="white">
+      <Box px="md" py="sm" bg="white">
         {phase === 'idle' ? (
-          <form onSubmit={handleFormSubmit}>
-            <Group gap="sm" align="center" wrap="nowrap">
-              <TextInput
-                flex={1}
-                size="md"
-                maxLength={80}
-                value={question}
-                onChange={(e) => onQuestionChange(e.currentTarget.value)}
-                placeholder="输入心中所问之事，如：近期换工作是否合适"
-              />
-              <Button type="submit" size="md" color="dark" disabled={!ready}>
-                开始起卦
-              </Button>
-            </Group>
+          <form onSubmit={handleFormSubmit} className="stage-action-row">
+            <TextInput
+              style={{ flex: 1, minWidth: 0 }}
+              size="md"
+              maxLength={80}
+              value={question}
+              onChange={(e) => onQuestionChange(e.currentTarget.value)}
+              placeholder="输入心中所问之事，如：近期换工作是否合适"
+            />
+            <Button type="submit" size="md" color="dark" className="stage-action-btn" disabled={!ready}>
+              开始起卦
+            </Button>
           </form>
         ) : phase === 'tossing' ? (
-          <Group justify="space-between" align="center" gap="sm" wrap="wrap">
-            <Text size="sm" c={needsRetoss ? 'red.8' : 'dimmed'}>
+          <div className="stage-action-row">
+            <Text size="sm" c={needsRetoss ? 'red.8' : 'dimmed'} style={{ minWidth: 0 }}>
               {isThrowing
                 ? '铜钱落盘中…'
                 : needsRetoss
                   ? '有铜钱立起，请重新抛掷本爻'
-                  : '在盘面按住抓起铜钱甩出，或按住按钮蓄力抛掷'}
+                  : '盘面按住甩出，或点按下方按钮抛掷'}
             </Text>
             <Button
               size="md"
               color="dark"
+              className="stage-action-btn"
               disabled={!canThrow}
               onPointerDown={startCharge}
               onPointerUp={releaseCharge}
@@ -467,21 +456,22 @@ export function CoinStage({
               )}
               <span>{isThrowing ? '判定中' : needsRetoss ? '重抛铜钱' : '抛掷铜钱'}</span>
             </Button>
-          </Group>
+          </div>
         ) : (
-          <Group justify="space-between" align="center" gap="sm" wrap="wrap">
-            <Text size="sm" c="dimmed">
-              六爻已落盘，请在右侧查阅卦辞与爻辞。
+          <div className="stage-action-row">
+            <Text size="sm" c="dimmed" style={{ minWidth: 0 }}>
+              六爻已落盘，请在卦象区查阅卦辞与爻辞。
             </Text>
             <Button
               variant="default"
               size="sm"
+              className="stage-action-btn"
               leftSection={<RotateCcw size={14} />}
               onClick={onReset}
             >
               重起一卦
             </Button>
-          </Group>
+          </div>
         )}
       </Box>
     </Paper>

@@ -77,11 +77,11 @@ export function HexagramGlyph({ bits, changingMap, width = 84 }: HexagramGlyphPr
 }
 
 export function SingleYaoBar({ yao }: { yao: YaoResult }) {
-  const width = 96;
+  const width = 76;
   const barHeight = 7;
-  const gap = 16;
+  const gap = 14;
   const half = (width - gap) / 2;
-  const sideGutter = 16;
+  const sideGutter = 14;
   const totalWidth = width + sideGutter * 2;
   const fill = yao.isChanging ? '#b91c1c' : '#262420';
   const x0 = sideGutter;
