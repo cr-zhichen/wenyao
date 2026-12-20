@@ -1,0 +1,20 @@
+[tools]
+node = "24.16.0"
+pnpm = "11.5.2"
+"npm:wrangler" = "4.137.0"
+
+[tasks.dev]
+description = "启动本地开发服务器"
+run = "pnpm dev"
+
+[tasks.build]
+description = "类型检查并导出静态站点到 out/"
+run = "pnpm build"
+
+[tasks.test]
+description = "运行单元测试"
+run = "pnpm test"
+
+[tasks.deploy]
+description = "构建静态产物并部署到 Cloudflare Workers"
+run = "pnpm build && wrangler deploy"

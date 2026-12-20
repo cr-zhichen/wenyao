@@ -1,0 +1,28 @@
+@import '@mantine/core/styles.css';
+
+:root {
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+}
+
+body {
+  background-color: #faf9f6;
+  color: #1f1e1c;
+}
+
+.classical-text {
+  font-family: var(--font-serif);
+  letter-spacing: 0.03em;
+}
+
+.stage-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (min-width: 62em) {
+  .workspace-panel {
+    height: calc(100dvh - 108px);
+    min-height: 540px;
+  }
+}
