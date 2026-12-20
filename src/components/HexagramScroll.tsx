@@ -13,6 +13,7 @@ import {
   Progress,
   ScrollArea,
   Stack,
+  Switch,
   Tabs,
   Text,
   Title,
@@ -25,6 +26,7 @@ import {
   type YaoResult,
 } from '@/domain/liuyao';
 import { buildAiDivinationPrompt, formatDivinationTime } from '@/domain/prompt';
+import { AiInterpretationCard, type AiInterpretState } from './AiInterpretationCard';
 import { HexagramGlyph, SingleYaoBar } from './HexagramGlyph';
 
 interface HexagramScrollProps {
@@ -33,6 +35,12 @@ interface HexagramScrollProps {
   firstTossAt: Date | null;
   tosses: readonly YaoResult[];
   result: DivinationResult | null;
+  showTranslation: boolean;
+  onToggleTranslation: (checked: boolean) => void;
+  aiAvailable: boolean | null;
+  aiState: AiInterpretState;
+  onStartInterpret: () => void;
+  onStopInterpret: () => void;
 }
 
 function codeToBits(code: string): boolean[] {
@@ -44,11 +52,15 @@ function HexagramDetail({
   highlightedLines,
   changingLines,
   highlightAllChanging,
+  showTranslation,
+  onToggleTranslation,
 }: {
   hexagram: Hexagram;
   highlightedLines: ReadonlySet<number>;
   changingLines: ReadonlySet<number>;
   highlightAllChanging: boolean;
+  showTranslation: boolean;
+  onToggleTranslation: (checked: boolean) => void;
 }) {
   const upper = TRIGRAMS[hexagram.upper];
   const lower = TRIGRAMS[hexagram.lower];
@@ -56,14 +68,29 @@ function HexagramDetail({
   return (
     <Stack gap="md" w="100%">
       <Box w="100%">
-        <Text size="xs" fw={600} c="dimmed" mb={6}>
-          卦辞 · {upper.symbol}上{upper.name}下{lower.name}
-          {lower.symbol}
-        </Text>
+        <Group justify="space-between" align="center" mb={6} gap="xs" wrap="nowrap">
+          <Text size="xs" fw={600} c="dimmed">
+            卦辞 · {upper.symbol}上{upper.name}下{lower.name}
+            {lower.symbol}
+          </Text>
+          <Switch
+            size="xs"
+            color="dark"
+            label="白话"
+            checked={showTranslation}
+            onChange={(e) => onToggleTranslation(e.currentTarget.checked)}
+            styles={{ label: { paddingLeft: 6, fontSize: 12, color: 'var(--mantine-color-dimmed)' } }}
+          />
+        </Group>
         <Paper bg="gray.0" radius="sm" p="sm" withBorder w="100%">
           <Text size="md" lh={1.75} className="classical-text">
             {hexagram.judgment}
           </Text>
+          {showTranslation && (
+            <Text size="sm" c="dimmed" lh={1.65} mt={6}>
+              {hexagram.translation.judgment}
+            </Text>
+          )}
         </Paper>
       </Box>
 
@@ -90,14 +117,21 @@ function HexagramDetail({
                 }}
               >
                 <Group justify="space-between" align="flex-start" gap="xs" wrap="nowrap">
-                  <Text
-                    size="sm"
-                    lh={1.7}
-                    fw={isHighlighted ? 600 : 400}
-                    className="classical-text"
-                  >
-                    {lineText}
-                  </Text>
+                  <Box style={{ flex: 1, minWidth: 0 }}>
+                    <Text
+                      size="sm"
+                      lh={1.7}
+                      fw={isHighlighted ? 600 : 400}
+                      className="classical-text"
+                    >
+                      {lineText}
+                    </Text>
+                    {showTranslation && (
+                      <Text size="xs" c="dimmed" lh={1.6} mt={3}>
+                        {hexagram.translation.lines[idx]}
+                      </Text>
+                    )}
+                  </Box>
                   {isChanging && (
                     <Badge
                       size="xs"
@@ -127,14 +161,21 @@ function HexagramDetail({
               }}
             >
               <Group justify="space-between" align="flex-start" gap="xs" wrap="nowrap">
-                <Text
-                  size="sm"
-                  lh={1.7}
-                  fw={highlightAllChanging ? 600 : 400}
-                  className="classical-text"
-                >
-                  {hexagram.allChangingText}
-                </Text>
+                <Box style={{ flex: 1, minWidth: 0 }}>
+                  <Text
+                    size="sm"
+                    lh={1.7}
+                    fw={highlightAllChanging ? 600 : 400}
+                    className="classical-text"
+                  >
+                    {hexagram.allChangingText}
+                  </Text>
+                  {showTranslation && hexagram.translation.allChangingText && (
+                    <Text size="xs" c="dimmed" lh={1.6} mt={3}>
+                      {hexagram.translation.allChangingText}
+                    </Text>
+                  )}
+                </Box>
                 {highlightAllChanging && (
                   <Badge
                     size="xs"
@@ -161,6 +202,12 @@ export function HexagramScroll({
   firstTossAt,
   tosses,
   result,
+  showTranslation,
+  onToggleTranslation,
+  aiAvailable,
+  aiState,
+  onStartInterpret,
+  onStopInterpret,
 }: HexagramScrollProps) {
   const [activeTab, setActiveTab] = useState<'primary' | 'changed'>('primary');
 
@@ -305,11 +352,22 @@ export function HexagramScroll({
 
         <ScrollArea type="hover" style={{ flex: 1, minHeight: 0 }}>
           <Stack gap="lg" w="100%" pb="xs">
+            <AiInterpretationCard
+              available={aiAvailable}
+              state={aiState}
+              onStart={onStartInterpret}
+              onStop={onStopInterpret}
+            />
+
+            <Divider />
+
             <HexagramDetail
               hexagram={currentHexagram}
               highlightedLines={highlightedLines}
               changingLines={changingLines}
               highlightAllChanging={!showingChanged && result.focus.useAllChangingText}
+              showTranslation={showTranslation}
+              onToggleTranslation={onToggleTranslation}
             />
 
             <Divider />

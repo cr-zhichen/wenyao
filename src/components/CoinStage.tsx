@@ -19,6 +19,7 @@ import { CoinDishScene } from '@/engine/coinScene';
 
 interface CoinStageProps {
   phase: 'idle' | 'tossing' | 'completed';
+  viewingHistory: boolean;
   question: string;
   onQuestionChange: (value: string) => void;
   onStart: () => void;
@@ -41,6 +42,7 @@ interface PointerSample {
 
 export function CoinStage({
   phase,
+  viewingHistory,
   question,
   onQuestionChange,
   onStart,
@@ -302,7 +304,9 @@ export function CoinStage({
           {phase === 'idle'
             ? '待起卦'
             : phase === 'completed'
-              ? '六爻已成'
+              ? viewingHistory
+                ? '历史记录'
+                : '六爻已成'
               : `第 ${tossIndex + 1} / 6 爻 · ${POSITION_NAMES[tossIndex]}`}
         </Badge>
       </Group>
@@ -346,7 +350,7 @@ export function CoinStage({
           </Paper>
         )}
 
-        {phase !== 'idle' && lastToss && !isThrowing && !needsRetoss && (
+        {phase !== 'idle' && lastToss && !isThrowing && !needsRetoss && !viewingHistory && (
           <Paper
             withBorder
             shadow="xs"
@@ -460,7 +464,9 @@ export function CoinStage({
         ) : (
           <div className="stage-action-row">
             <Text size="sm" c="dimmed" style={{ minWidth: 0 }}>
-              六爻已落盘，请在卦象区查阅卦辞与爻辞。
+              {viewingHistory
+                ? '正在查阅历史记录，右侧可查看完整卦辞与白话译文。'
+                : '六爻已落盘，请在卦象区查阅卦辞与爻辞。'}
             </Text>
             <Button
               variant="default"

@@ -1,3 +1,5 @@
+import type { HexagramTranslation } from './translations-upper';
+
 export type TrigramKey = 'qian' | 'dui' | 'li' | 'zhen' | 'xun' | 'kan' | 'gen' | 'kun';
 
 export interface TrigramInfo {
@@ -26,6 +28,7 @@ export interface Hexagram extends HexagramRaw {
   /** 从初爻到上爻 6 位编码，1 为阳，0 为阴 */
   code: string;
   unicodeSymbol: string;
+  translation: HexagramTranslation;
 }
 
 export const TRIGRAMS: Record<TrigramKey, TrigramInfo> = {

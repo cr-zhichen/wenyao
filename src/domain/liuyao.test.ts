@@ -36,6 +36,19 @@ describe('周易六十四卦数据完整性', () => {
       }
     }
   });
+
+  it('每卦的卦辞、六爻爻辞及用九/用六均配有非空白话译文', () => {
+    for (const hexagram of HEXAGRAMS) {
+      expect(hexagram.translation.judgment.trim().length).toBeGreaterThan(0);
+      expect(hexagram.translation.lines).toHaveLength(6);
+      for (const lineTranslation of hexagram.translation.lines) {
+        expect(lineTranslation.trim().length).toBeGreaterThan(0);
+      }
+      if (hexagram.allChangingText) {
+        expect(hexagram.translation.allChangingText?.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
 });
 
 describe('六爻铜钱判定与成卦', () => {

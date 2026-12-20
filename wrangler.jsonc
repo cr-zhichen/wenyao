@@ -1,8 +1,30 @@
 {
   "name": "wenyao",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "QUOTA", "class_name": "QuotaLimiter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["QuotaLimiter"] }
+  ],
+  // 入口突发限流：每个网络（IPv4 单地址 / IPv6 /64）每分钟最多 6 次请求。
+  // namespace_id 需在当前 Cloudflare 账号内唯一，与其他 Worker 撞号会共用计数。
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      "namespace_id": "261221",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ],
+  // 部署时保留在 Cloudflare 控制台配置的变量与 Secret（AI_API_KEY、AI_BASE_URL、AI_MODEL 等）。
+  "keep_vars": true
 }

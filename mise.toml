@@ -4,8 +4,12 @@ pnpm = "11.5.2"
 "npm:wrangler" = "4.137.0"
 
 [tasks.dev]
-description = "启动本地开发服务器"
+description = "启动本地前端开发服务器"
 run = "pnpm dev"
+
+[tasks.preview]
+description = "构建静态站点并在本地启动 Worker 预览（含 AI 解卦接口）"
+run = "pnpm build && wrangler dev"
 
 [tasks.build]
 description = "类型检查并导出静态站点到 out/"
